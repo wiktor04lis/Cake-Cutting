@@ -60,14 +60,18 @@ public class Controller implements MarkListener {
 
     private void requestMarkFromGroup() {
         Agent currAgent = currGroup.getAgents().get(marks.size());
-        requestMark(currAgent);
+        requestMark(currAgent, currGroup.getAgents().size());
     }
 
-    private void requestMark(Agent a) {
+    private void requestMark(Agent a, int numAgetntsOnInterval) {
         ArrayList<String> information = new ArrayList<>();
         information.add("Agent: " + a.getId());
         information.add("On interval [" + currGroup.getLeftBound() + ", " + currGroup.getRightBound() + "]");
-        information.add("Choose a mark in which both sides of the cake are equal");
+        if (numAgetntsOnInterval % 2 == 0){
+            information.add("Choose a mark in which both sides of the cake are equal in value.");
+        } else {
+            information.add("Choose a mark in which left side of the cake is 1/" + numAgetntsOnInterval + ", of vale.");
+        }
         epView.askAgentForMark(information);
     }
 
