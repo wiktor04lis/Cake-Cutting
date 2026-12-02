@@ -27,7 +27,6 @@ public class EvenPazView extends JPanel {
             public void mousePressed(MouseEvent e) {
                 if (cakes.get(currCakeID).cake.contains(e.getPoint())) {
                     double mark = (e.getPoint().getX() - leftMargin) / cakeWidth;
-                    System.out.println("mark: " + mark);
                     if (listener != null) {
                         listener.markChosen(mark);
                     }
